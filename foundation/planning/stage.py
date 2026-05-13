@@ -127,11 +127,11 @@ class StageRunner:
         """懒加载OpenAI客户端，避免初始化时就卡死"""
         if self._client is None and self._client_error is None:
             try:
-                from httpx import Timeout
+                # OpenAI SDK 1.x: timeout 直接传秒数（不需要 httpx.Timeout）
                 self._client = OpenAI(
                     api_key=self.api_key,
                     base_url=self.base_url,
-                    timeout=Timeout(60.0, connect=10.0),
+                    timeout=60.0,  # 总超时 60 秒
                 )
             except Exception as e:
                 self._client_error = str(e)

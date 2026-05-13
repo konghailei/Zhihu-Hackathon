@@ -19,6 +19,7 @@ import gradio as gr
 parser = argparse.ArgumentParser(description="知乎灵感引擎 Web界面")
 parser.add_argument("--share", action="store_true", help="启用公网访问（Gradio Share）")
 parser.add_argument("--port", type=int, default=7861, help="端口号（默认7861）")
+parser.add_argument("--host", type=str, default="0.0.0.0", help="Host地址（默认0.0.0.0）")
 args, _ = parser.parse_known_args()
 
 from stages.inspiration.stage import InspirationStage
@@ -725,7 +726,7 @@ with gr.Blocks(title="知乎灵感引擎") as demo:
 
 
 # ══════════════════════════════════════════════════════════════
-# 启动应用（Gradio 6.0: theme/css 移至 launch()）
+# 启动应用（theme/css 在 gr.Blocks() 中设置）
 # ══════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
@@ -736,7 +737,7 @@ if __name__ == "__main__":
     print("\n💡 提示：单模块点击按钮后直接等待结果，无需手动刷新")
     demo.queue()
     demo.launch(
-        server_name="0.0.0.0",
+        server_name=args.host,
         server_port=args.port,
         share=args.share,
         theme=gr.themes.Soft(

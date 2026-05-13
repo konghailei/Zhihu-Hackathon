@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhihu-engine"
+version = "1.0.0"
+description = "知乎灵感引擎 - AI 驱动的知乎内容创作工具"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+
+authors = [
+    {name = "Kong", email = "kong@example.com"},
+]
+
+maintainers = [
+    {name = "Kong", email = "kong@example.com"},
+]
+
+keywords = ["zhihu", "content-generation", "ai", "gradio", "llm"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # Web 界面（统一使用 Gradio 6.x）
+    "gradio>=6.0.0",
+    
+    # 模板引擎（Gradio 6.x 需要 Jinja2 >= 3.1.0）
+    "jinja2>=3.1.5",
+    "markupsafe>=2.1.0",
+    
+    # LLM 客户端（OpenAI 兼容）
+    "openai>=1.0.0",
+    
+    # 数据处理（Pandas 需要 Jinja2 >= 3.1.5）
+    "pandas>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/zhihu-engine"
+Repository = "https://github.com/example/zhihu-engine"
+Documentation = "https://github.com/example/zhihu-engine#readme"
+
+[project.scripts]
+zhihu-engine = "web_app_v2:main"
+zhihu-launch = "launch:main"
+
+[tool.setuptools.packages.find]
+include = ["stages*", "foundation*"]

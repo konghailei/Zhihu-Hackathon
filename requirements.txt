@@ -1,2 +1,21 @@
-gradio>=4.0.0
+# 知乎灵感引擎 - Python 依赖包
+# 要求：Python 3.8+
+
+# Web 界面（统一使用 Gradio 6.x）
+gradio>=6.0.0
+
+# 模板引擎（Gradio 6.x 需要 Jinja2 >= 3.1.0）
+jinja2>=3.1.5
+markupsafe>=2.1.0
+
+# LLM 客户端（OpenAI 兼容）
 openai>=1.0.0
+
+# 数据处理（Pandas 需要 Jinja2 >= 3.1.5）
+pandas>=1.3.0
+
+# 以下为标准库，无需安装（但需 Python 3.8+）：
+# configparser
+# pathlib
+# argparse
+# dataclasses
